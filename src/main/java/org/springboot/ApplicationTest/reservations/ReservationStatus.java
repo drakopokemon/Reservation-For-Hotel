@@ -1,4 +1,4 @@
-package org.springboot.ApplicationTest;
+package org.springboot.ApplicationTest.reservations;
 
 public enum ReservationStatus {
     PENDING,

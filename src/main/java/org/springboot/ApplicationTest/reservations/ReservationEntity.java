@@ -1,37 +1,43 @@
-package org.springboot.ApplicationTest;
+package org.springboot.ApplicationTest.reservations;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
 
-@Table(name = "Reservations")
+@Table(name = "reservations")
 @Entity
-public class ReservationEntity
-{
+public class ReservationEntity {
+
     @Id
+    @Column(name = "id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Id")
     private Long id;
 
-    @Column(name = "User_id")
+    @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @Column(name = "Room_id")
+    @Column(name = "room_id", nullable = false)
     private Long roomId;
 
-    @Column(name = "Start_date")
+    @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
-
-    @Column(name = "End_date")
+    @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
-    @Column(name = "Status")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
     private ReservationStatus status;
 
     public ReservationEntity() {
     }
 
-    public ReservationEntity(Long id, Long userId, Long roomId, LocalDate startDate, LocalDate endDate, ReservationStatus status) {
+    public ReservationEntity(
+            Long id,
+            Long userId,
+            Long roomId,
+            LocalDate startDate,
+            LocalDate endDate,
+            ReservationStatus status
+    ) {
         this.id = id;
         this.userId = userId;
         this.roomId = roomId;
